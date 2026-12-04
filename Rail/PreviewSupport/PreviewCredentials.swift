@@ -5,10 +5,10 @@ import Foundation
 /// Values live in `.env.local` at the repo root, which is gitignored — nothing
 /// secret is committed. Accounts are numbered pairs:
 ///
-///     email1=someone@icloud.com
-///     password1=xxxx-xxxx-xxxx-xxxx
-///     email2=someone@gmail.com
-///     password2=xxxx-xxxx-xxxx-xxxx
+///     RAIL_ACCOUNT1_EMAIL=someone@icloud.com
+///     RAIL_ACCOUNT1_PASSWORD=xxxx-xxxx-xxxx-xxxx
+///     RAIL_ACCOUNT2_EMAIL=someone@gmail.com
+///     RAIL_ACCOUNT2_PASSWORD=xxxx-xxxx-xxxx-xxxx
 ///
 /// The IMAP host and port are never written down: they're derived from the
 /// address domain through `EmailProvider`, the same mapping the app itself uses.
@@ -33,8 +33,8 @@ enum PreviewCredentials {
         #if DEBUG
         var found: [Account] = []
         var index = 1
-        while let email = values["email\(index)"], !email.isEmpty {
-            found.append(Account(email: email, appPassword: values["password\(index)"] ?? ""))
+        while let email = values["RAIL_ACCOUNT\(index)_EMAIL"], !email.isEmpty {
+            found.append(Account(email: email, appPassword: values["RAIL_ACCOUNT\(index)_PASSWORD"] ?? ""))
             index += 1
         }
         return found
